@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+*/build/
+local.properties
+
+# Android Studio and IntelliJ IDEA
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android generated files
+*.apk
+*.aab
+*.aar
+output-metadata.json
+
+# Kotlin and JVM
+*.class
+*.log
+*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db
+
