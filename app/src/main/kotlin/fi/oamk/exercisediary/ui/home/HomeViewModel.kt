@@ -1,21 +1,20 @@
 package fi.oamk.exercisediary.ui.home
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fi.oamk.exercisediary.data.model.Exercise
 import fi.oamk.exercisediary.data.repository.ExerciseLoadException
 import fi.oamk.exercisediary.data.repository.ExerciseRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
   private val repository: ExerciseRepository,
 ) : ViewModel() {
-  private val mutableUiState = MutableStateFlow(HomeUiState())
-  val uiState: StateFlow<HomeUiState> = mutableUiState.asStateFlow()
+  var uiState by mutableStateOf(HomeUiState())
+    private set
 
   init {
     loadExercises()
@@ -23,13 +22,12 @@ class HomeViewModel(
 
   fun loadExercises(refreshing: Boolean = false) {
     viewModelScope.launch {
-      mutableUiState.update {
+      uiState =
         if (refreshing) {
-          it.copy(isRefreshing = true, error = null)
+          uiState.copy(isRefreshing = true, error = null)
         } else {
-          it.copy(isLoading = true, error = null)
+          uiState.copy(isLoading = true, error = null)
         }
-      }
 
       try {
         val exercises = repository.getExercises()
@@ -44,41 +42,36 @@ class HomeViewModel(
             .distinct()
             .sortedWith(String.CASE_INSENSITIVE_ORDER)
 
-        mutableUiState.update {
-          it.copy(
+        uiState =
+          uiState.copy(
             exercises = exercises,
             sportOptions = sportOptions,
             locationOptions = locationOptions,
           )
-        }
       } catch (exception: ExerciseLoadException) {
-        mutableUiState.update {
-          it.copy(error = exception.toHomeError())
-        }
+        uiState = uiState.copy(error = exception.toHomeError())
       } catch (exception: Exception) {
-        mutableUiState.update {
-          it.copy(error = HomeError(HomeErrorType.Unknown))
-        }
+        uiState = uiState.copy(error = HomeError(HomeErrorType.Unknown))
       } finally {
-        mutableUiState.update {
-          it.copy(isLoading = false, isRefreshing = false)
-        }
+        uiState = uiState.copy(isLoading = false, isRefreshing = false)
       }
     }
   }
 
   fun selectSport(sport: String?) {
-    mutableUiState.update { it.copy(selectedSport = sport) }
+    uiState = uiState.copy(selectedSport = sport)
   }
 
   fun selectLocation(location: String?) {
-    mutableUiState.update { it.copy(selectedLocation = location) }
+    uiState = uiState.copy(selectedLocation = location)
+  }
+
+  fun selectExercise(exercise: Exercise) {
+    uiState = uiState.copy(selectedExercise = exercise)
   }
 
   fun clearFilters() {
-    mutableUiState.update {
-      it.copy(selectedSport = null, selectedLocation = null)
-    }
+    uiState = uiState.copy(selectedSport = null, selectedLocation = null)
   }
 }
 
@@ -91,6 +84,7 @@ data class HomeUiState(
   val isLoading: Boolean = true,
   val isRefreshing: Boolean = false,
   val error: HomeError? = null,
+  val selectedExercise: Exercise? = null,
 ) {
   val filteredExercises: List<Exercise>
     get() =

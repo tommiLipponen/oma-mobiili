@@ -16,8 +16,8 @@ mobile programming assignment.
 
 - Kotlin
 - Jetpack Compose with Material 3
-- MVVM with `ViewModel` and `StateFlow`
-- Retrofit and Kotlin serialization
+- MVVM with `ViewModel` and Compose state
+- Retrofit and Gson
 - Navigation Compose
 - JUnit and Compose UI tests
 
@@ -33,8 +33,7 @@ ui/info           Application information screen
 ui/theme          Custom colors and typography
 ```
 
-Navigation keys and screen wiring are in `Navigation.kt` and
-`NavigationKeys.kt` in the package root.
+Navigation routes and screen wiring are in `Navigation.kt` in the package root.
 
 ## API
 

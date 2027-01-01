@@ -41,11 +41,11 @@ class HomeViewModelTest {
       viewModel.selectLocation("Track, Oulu")
       dispatcher.scheduler.advanceUntilIdle()
 
-      assertEquals(1, viewModel.uiState.value.filteredExercises.size)
-      assertEquals("exercise-1", viewModel.uiState.value.filteredExercises.single().id)
+      assertEquals(1, viewModel.uiState.filteredExercises.size)
+      assertEquals("exercise-1", viewModel.uiState.filteredExercises.single().id)
 
       viewModel.clearFilters()
-      assertEquals(2, viewModel.uiState.value.filteredExercises.size)
+      assertEquals(2, viewModel.uiState.filteredExercises.size)
     }
 
   @Test
@@ -55,8 +55,8 @@ class HomeViewModelTest {
         HomeViewModel(FakeExerciseRepository(error = ExerciseLoadException.Network(java.io.IOException())))
       dispatcher.scheduler.advanceUntilIdle()
 
-      assertEquals(HomeErrorType.Network, viewModel.uiState.value.error?.type)
-      assertFalse(viewModel.uiState.value.isLoading)
+      assertEquals(HomeErrorType.Network, viewModel.uiState.error?.type)
+      assertFalse(viewModel.uiState.isLoading)
     }
 }
 
