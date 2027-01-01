@@ -1,3 +1,28 @@
 <resources>
-    <string name="app_name">Oma Mobiili</string>
+    <string name="app_name">Harjoituspäiväkirja</string>
+    <string name="average_heart_rate">Keskisyke: %1$d bpm</string>
+    <string name="average_heart_rate_unavailable">Keskisyke: –</string>
+    <string name="calories_label">Energia</string>
+    <string name="calories_value">%1$d kcal</string>
+    <string name="clear_filters">Tyhjennä</string>
+    <string name="distance_kilometers">%1$.1f km</string>
+    <string name="distance_label">Matka</string>
+    <string name="distance_meters">%1$d m</string>
+    <string name="duration_label">Kesto</string>
+    <string name="duration_value">%1$d min</string>
+    <string name="error_empty">Palvelusta ei löytynyt harjoituksia.</string>
+    <string name="error_http">Harjoitusten haku epäonnistui (HTTP %1$d).</string>
+    <string name="error_network">Verkkoyhteys ei ole käytettävissä.</string>
+    <string name="error_unknown">Harjoitusten haku epäonnistui.</string>
+    <string name="exercise_count">%1$d / %2$d harjoitusta</string>
+    <string name="filter_all">Kaikki</string>
+    <string name="filter_location">Paikka</string>
+    <string name="filter_sport">Urheilulaji</string>
+    <string name="loading_exercises">Haetaan harjoituksia…</string>
+    <string name="no_exercises_for_filters">Hakuehdoilla ei löytynyt harjoituksia.</string>
+    <string name="no_notes">Ei muistiinpanoja</string>
+    <string name="not_available">–</string>
+    <string name="open_filter">Avaa valinta</string>
+    <string name="refresh_exercises">Päivitä harjoitukset</string>
+    <string name="retry">Yritä uudelleen</string>
 </resources>
