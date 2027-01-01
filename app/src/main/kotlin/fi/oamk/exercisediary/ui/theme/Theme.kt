@@ -28,14 +28,18 @@ import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
     primary = primaryDark,
+    onPrimary = onPrimaryDark,
     primaryContainer = primaryContainerDark,
+    onPrimaryContainer = onPrimaryContainerDark,
     secondary = secondaryDark,
     tertiary = tertiaryDark
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = primaryLight,
+    onPrimary = onPrimaryLight,
     primaryContainer = primaryContainerLight,
+    onPrimaryContainer = onPrimaryContainerLight,
     secondary = secondaryLight,
     tertiary = tertiaryLight
 )

@@ -1,5 +1,8 @@
 package fi.oamk.exercisediary.data.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Exercise(
   val id: String,
   val startTime: String,
@@ -13,11 +16,13 @@ data class Exercise(
   val location: ExerciseLocation,
 )
 
+@Serializable
 data class ExerciseType(
   val id: String,
   val name: String,
 )
 
+@Serializable
 data class ExerciseLocation(
   val id: String,
   val city: String,

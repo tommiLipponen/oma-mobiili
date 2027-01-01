@@ -18,9 +18,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import fi.oamk.exercisediary.R
 import fi.oamk.exercisediary.data.model.Exercise
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import fi.oamk.exercisediary.ui.util.formatDistance
+import fi.oamk.exercisediary.ui.util.formatExerciseDate
 
 @Composable
 fun ExerciseCard(
@@ -103,7 +102,6 @@ fun ExerciseCard(
     }
   }
 }
-
 @Composable
 private fun ExerciseMetric(
   label: String,
@@ -121,17 +119,3 @@ private fun ExerciseMetric(
     )
   }
 }
-
-@Composable
-private fun formatDistance(meters: Int?): String =
-  when {
-    meters == null -> stringResource(R.string.not_available)
-    meters >= 1_000 -> stringResource(R.string.distance_kilometers, meters / 1_000.0)
-    else -> stringResource(R.string.distance_meters, meters)
-  }
-
-private fun formatExerciseDate(value: String): String =
-  runCatching {
-    val date = LocalDateTime.parse(value)
-    DateTimeFormatter.ofPattern("d.M.yyyy", Locale.forLanguageTag("fi-FI")).format(date)
-  }.getOrElse { value.substringBefore('T') }

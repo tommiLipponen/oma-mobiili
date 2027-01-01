@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -38,6 +39,7 @@ import fi.oamk.exercisediary.data.repository.DefaultExerciseRepository
 @Composable
 fun HomeScreen(
   onExerciseClick: (Exercise) -> Unit,
+  onInfoClick: () -> Unit,
   viewModel: HomeViewModel =
     viewModel {
       HomeViewModel(DefaultExerciseRepository(ExerciseApiClient.api))
@@ -48,6 +50,7 @@ fun HomeScreen(
   HomeContent(
     uiState = uiState,
     onExerciseClick = onExerciseClick,
+    onInfoClick = onInfoClick,
     onRefresh = { viewModel.loadExercises(refreshing = true) },
     onRetry = { viewModel.loadExercises() },
     onSportSelected = viewModel::selectSport,
@@ -61,6 +64,7 @@ fun HomeScreen(
 internal fun HomeContent(
   uiState: HomeUiState,
   onExerciseClick: (Exercise) -> Unit,
+  onInfoClick: () -> Unit,
   onRefresh: () -> Unit,
   onRetry: () -> Unit,
   onSportSelected: (String?) -> Unit,
@@ -76,6 +80,12 @@ internal fun HomeContent(
             Icon(
               imageVector = Icons.Default.Refresh,
               contentDescription = stringResource(R.string.refresh_exercises),
+            )
+          }
+          IconButton(onClick = onInfoClick) {
+            Icon(
+              imageVector = Icons.Default.Info,
+              contentDescription = stringResource(R.string.open_info),
             )
           }
         },

@@ -35,6 +35,7 @@ class HomeScreenTest {
         HomeContent(
           uiState = HomeUiState(exercises = listOf(exercise), isLoading = false),
           onExerciseClick = {},
+          onInfoClick = {},
           onRefresh = {},
           onRetry = {},
           onSportSelected = {},
